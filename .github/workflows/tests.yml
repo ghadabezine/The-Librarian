@@ -1,0 +1,36 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      # The tests use fake models, so the heavy model packages are not needed.
+      - run: grep -vE '^(sentence-transformers|llama-cpp-python)' backend/requirements.txt > /tmp/requirements-ci.txt
+      - run: pip install -r /tmp/requirements-ci.txt pytest==9.1.1 httpx==0.28.1
+      - run: pytest -q tests
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build

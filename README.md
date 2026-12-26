@@ -1,14 +1,28 @@
 # Al-Murshid — Tunisian Personal Status Law RAG
 
+![Tests](https://github.com/ghadabezine/The-Librarian/actions/workflows/tests.yml/badge.svg)
+
 **المرشد القانوني** answers questions about Tunisian personal status law
 (مجلة الأحوال الشخصية / Code du statut personnel) in Arabic, French and
-English. Every answer is grounded in the official texts, with a citation per
-legal claim that opens the exact article. When the texts do not support an
-answer, it says so.
+English. Every answer cites the official article it comes from. When the texts
+do not support an answer, it says so.
 
-CS496 AI Engineering — Project 2 "The Librarian", MedTech, Fall 2026.
+![Al-Murshid home screen, in Arabic](docs/images/home.png)
 
-> Legal information, not legal advice.
+| | Measured on our own 217-question test set |
+|---|---|
+| **Right article in the top 5** | 97.5 % (keyword search alone: 82.3 %) |
+| **Correct answers** | 91 % with `gpt-4o-mini`, 64 % with a local 3B model |
+| **Unanswerable questions refused** | 100 % |
+| **Cost and speed** | $0.0002 per question, 14 s median |
+
+**Built with:** Python, FastAPI, React, Tailwind, e5-large embeddings, BM25, a cross-encoder reranker, Docker.
+
+**[Open the live app](https://the-librarian-iota.vercel.app/)** · [Evaluation](docs/evaluation.md) · [Design](design.md) · [Report](Al-Murshid_Project_Report.pdf)
+
+> Legal information, not legal advice. No lawyer has reviewed the test set yet.
+
+*Team project for CS496 AI Engineering (Project 2, "The Librarian"), MedTech, Fall 2026.*
 
 ## What it does
 
@@ -157,14 +171,13 @@ design.md  docs/evaluation.md  docs/deployment.md
 
 ## Deployment
 
-**Live Application:** (https://the-librarian-iota.vercel.app/)
-
 - **Backend API:** https://almurshid-4f2a.style.dev
-- **Frontend:** (https://the-librarian-iota.vercel.app/)
+- **Frontend:** https://the-librarian-iota.vercel.app/
 
 The backend runs on a Freestyle cloud VM (4 vCPU, 8 GiB RAM + 4 GiB Swap) using Docker. 
 The frontend is a static Vite build hosted on Vercel. Generation is powered by OpenAI 
 `gpt-4o-mini`; retrieval runs locally on the VM.
+
 ## Contributions
 
 | Member | Area | Work |
