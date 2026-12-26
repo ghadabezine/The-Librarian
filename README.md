@@ -18,7 +18,7 @@ do not support an answer, it says so.
 
 **Built with:** Python, FastAPI, React, Tailwind, e5-large embeddings, BM25, a cross-encoder reranker, Docker.
 
-**[Open the live app](https://the-librarian-iota.vercel.app/)** · [Evaluation](docs/evaluation.md) · [Design](design.md) · [Report](Al-Murshid_Project_Report.pdf)
+[Run it locally](#quick-start) · [Evaluation](docs/evaluation.md) · [Design](design.md) · [Report](Al-Murshid_Project_Report.pdf)
 
 > Legal information, not legal advice. No lawyer has reviewed the test set yet.
 
